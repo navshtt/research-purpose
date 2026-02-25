@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message</title>
+    <style>
+        :root {
+            --primary-red: #e63946;
+            --bg-cream: #fdf5e6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            /* Heart Pattern Background */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 80 C20 60 10 40 10 25 A15 15 0 0 1 40 25 A15 15 0 0 1 70 25 C70 40 60 60 50 80 Z' fill='%23ffb3ba' fill-opacity='0.4' transform='rotate(-15 50 50)'/%3E%3C/svg%3E");
+            background-size: 150px 150px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            transition: all 0.5s ease;
+        }
+
+        h2 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 2px solid var(--primary-red);
+            border-radius: 25px;
+            text-align: center;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        #confession-letter {
+            display: none;
+            line-height: 1.6;
+            color: #444;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <div id="form-section">
+            <h2>Please Enter Your Name</h2>
+            <div class="emoji">😳</div>
+            <input type="text" id="userName" placeholder="Your name here">
+            <button onclick="revealLetter()">Submit</button>
+        </div>
+
+        <div id="confession-letter">
+            <h2>For <span id="displayName"></span>...</h2>
+            <p>
+                Hi Janna!
+
+This might be a little unexpected, but I hope you’ll read this with an open heart. I’ve been keeping something to myself for some time, and it feels right to finally share it with you.
+
+I’ve been thinking for a long time about whether I should write this or not. You already know that I have feelings for you, so this isn’t really a surprise. But even though you know, I still feel like I need to say everything properly  not because I expect something in return, but because I want to be honest about what’s in my heart.
+
+My feelings for you started on our very first day of school. At that time, it was just something simple. You were just someone I noticed  someone who stood out without even trying. I didn’t think much of it at first. I told myself it was just a normal crush, something small that would probably fade away.
+
+But then we ended up in the same group for our project.
+
+That’s when everything slowly changed.
+
+I don’t even know exactly when it happened. Maybe it was during those late-night chats about the project. Maybe it was the way we laughed over small things. Maybe it was the way you explained your ideas, or how you reacted when you were stressed, or how you stayed up just to finish something important. Somewhere between those conversations and those little moments, my “simple crush” became something deeper.
+
+And honestly, I don’t know why my feelings grew the way they did. Maybe it was because we talked almost every night. Maybe it was because I got to know you more  not just the version everyone sees, but the real you. Or maybe it just happened naturally, without me even realizing it.
+
+What I do know is that until now, my feelings for you are still here. And they’re not small anymore. They didn’t fade like I thought they would. They became stronger.
+
+I’m not confessing this because I expect you to feel the same way. I’m not confessing this to pressure you or make things awkward. I’m confessing because I want to be honest. I don’t want to hide it anymore or pretend that it’s nothing.
+
+These feelings might be “stupid” in your eyes, or maybe even in mine sometimes. But they’re real. And they matter to me.
+
+You make my days lighter without even trying. Even a simple message from you can change my mood. When we talk, time feels faster. When we don’t, I notice it. And even though I try to act normal about it, deep down I know how much you mean to me.
+
+Like I said, I don’t expect anything back. If your answer is no, I’ll respect that completely. I value you too much to lose you over something like this. Your comfort and happiness will always matter more to me than my feelings.
+
+But if  just if  there’s even a small chance, even a tiny possibility that you’d be willing to give me a chance… then why not?
+
+I’m not perfect. I’m not the best. But I’m genuine. What I feel for you is real, and it’s not something I take lightly. If ever you decide to give me that chance, I promise I’ll treat it seriously and respectfully.
+
+No matter what your answer is, thank you. Thank you for being someone who unknowingly made my school days brighter. Thank you for the late-night chats, the teamwork, the laughs, and the small moments that meant more to me than you probably realize.
+
+I just needed you to know the full truth of how I feel.
+            </p>
+            <p>❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function revealLetter() {
+            const name = document.getElementById('userName').value;
+            
+            if (name.trim() === "") {
+                alert("Please enter a name first! ✨");
+                return;
+            }
+
+            // Update the name in the letter
+            document.getElementById('displayName').innerText = name;
+
+            // Hide form and show letter
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('confession-letter').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
